@@ -717,7 +717,7 @@ class yTubeMusicComponent(MediaPlayerEntity):
 		embed_url = "https://www.youtube.com/embed/" + videoId
 		# this is why we need pytubefix as include 
 		embed_html = await self.hass.async_add_executor_job(request.get, embed_url)
-		js_url = extract.js_url(embed_html)
+		js_url = extract.js_url(embed_html).replace("/player_embed_tcl.vflset/", "/player_ias.vflset/")
 		self._js = await self.hass.async_add_executor_job(request.get, js_url)
 		self._cipher = pytubefix.cipher.Cipher(js=self._js, js_url=js_url)
 		# this is why we need pytubefix as include 
